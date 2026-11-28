@@ -1,5 +1,5 @@
 import Loading from './Loading';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs';
 
 const meta = {
   title: 'Loading',

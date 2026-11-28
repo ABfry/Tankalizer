@@ -1,6 +1,6 @@
 'use client';
 import Image from 'next/image';
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { ProfileTypes } from '@/types/profileTypes';
 import { follow, unfollow } from '../actions/FollowunFollow';
 import { getImageUrl } from '@/lib/utils';
@@ -18,13 +18,16 @@ const ProfileBox = ({ profile, userId }: ProfileBoxProps) => {
   const session = useSession();
   const iconUrl = getImageUrl(profile?.iconUrl ?? '');
 
-  const [isFavorited, setIsFavorited] = useState(false);
+  const [isFavorited, setIsFavorited] = useState(profile?.isFollowing ?? false);
 
-  useEffect(() => {
+  // profile が変わったらフォロー状態を合わせる（レンダー中に state を合わせる）
+  const [prevProfile, setPrevProfile] = useState(profile);
+  if (profile !== prevProfile) {
+    setPrevProfile(profile);
     if (profile) {
       setIsFavorited(profile.isFollowing);
     }
-  }, [profile]);
+  }
 
   const handleFavoriteClick = async () => {
     if (!session.data?.user_id || !userId) return;

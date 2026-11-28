@@ -45,6 +45,9 @@ function usePreviousValue<T>(value: T): T | undefined {
     };
   });
 
+  // 前回のレンダーの値を返すため、意図してレンダー中に ref を読む。
+  // state に置き換えると遷移の瞬間に返る値が変わり、ちらつき防止の挙動が変わるので、このままにする。
+  // eslint-disable-next-line react-hooks/refs
   return prevValue.current;
 }
 
@@ -61,8 +64,8 @@ function FrozenRouter(props: { children: React.ReactNode }) {
   const changed = segment !== prevSegment && segment !== undefined && prevSegment !== undefined;
 
   return (
-    <LayoutRouterContext.Provider value={changed ? prevContext : context}>
+    <LayoutRouterContext value={changed ? prevContext : context}>
       {props.children}
-    </LayoutRouterContext.Provider>
+    </LayoutRouterContext>
   );
 }
