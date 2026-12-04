@@ -1,5 +1,5 @@
 import Dialog from './Dialog';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs';
 
 const meta = {
   title: 'Dialog',

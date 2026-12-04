@@ -1,5 +1,5 @@
 'use client';
-import React, { useRef, forwardRef } from 'react';
+import React, { useRef } from 'react';
 import { CiImageOn } from 'react-icons/ci';
 
 interface FileUploadButtonProps {
@@ -9,17 +9,12 @@ interface FileUploadButtonProps {
 
 interface HiddenInputProps {
   onFileInputChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  ref?: React.Ref<HTMLInputElement>;
 }
 
-const HiddenInput = forwardRef<HTMLInputElement, HiddenInputProps>(
-  ({ onFileInputChange }, inputRef) => {
-    return (
-      <input hidden ref={inputRef} type='file' accept='image/*' onChange={onFileInputChange} />
-    );
-  }
-);
-
-HiddenInput.displayName = 'HiddenInput';
+const HiddenInput = ({ onFileInputChange, ref }: HiddenInputProps) => {
+  return <input hidden ref={ref} type='file' accept='image/*' onChange={onFileInputChange} />;
+};
 
 /**
  * 画像をアップロードするボタン

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -34,11 +34,13 @@ const Dialog = ({
   noText,
 }: DialogProps) => {
   const [open, setOpen] = useState(isOpen);
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
 
-  // isOpenの変更を検知
-  useEffect(() => {
+  // isOpenの変更を検知（レンダー中に state を合わせる）
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen);
     setOpen(isOpen);
-  }, [isOpen]);
+  }
 
   const clickYes = () => {
     yesCallback?.();
