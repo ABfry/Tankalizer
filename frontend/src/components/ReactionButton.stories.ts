@@ -1,5 +1,5 @@
 import ReactionButton from './ReactionButton';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs';
 
 const meta = {
   title: 'ReactionButton',

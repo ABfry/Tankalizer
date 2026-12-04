@@ -34,12 +34,14 @@ const ReportDialog = ({ className, isOpen, setIsOpen, post }: ReportDialogProps)
   const userId = isLoggedIn ? session.data?.user_id : undefined;
   const [profile, setProfile] = useState<ProfileTypes | undefined>(undefined);
 
-  // ダイアログが開かれるたびにフォームをリセット
-  useEffect(() => {
+  // ダイアログが開かれるたびにフォームをリセット（レンダー中に state を合わせる）
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
+  if (isOpen !== prevIsOpen) {
+    setPrevIsOpen(isOpen);
     if (isOpen) {
       setReport('');
     }
-  }, [isOpen]);
+  }
 
   // ユーザIDからプロフィールをFetchする
   useEffect(() => {

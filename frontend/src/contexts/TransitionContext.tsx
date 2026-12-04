@@ -13,9 +13,9 @@ export const TransitionProvider = ({ children }: { children: React.ReactNode }) 
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   return (
-    <TransitionContext.Provider value={{ isTransitioning, setIsTransitioning }}>
+    <TransitionContext value={{ isTransitioning, setIsTransitioning }}>
       {children}
-    </TransitionContext.Provider>
+    </TransitionContext>
   );
 };
 

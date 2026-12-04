@@ -82,12 +82,29 @@ const ProfileEditor = ({ className, isOpen, setIsOpen, profile }: ProfileEditorP
     }
   }, [session.data?.user_id, name, bio, setIsOpen]);
 
-  // モーダルが開かれるたびにフォームをリセット
-  useEffect(() => {
+  // モーダルが開かれるたびにフォームをリセット（レンダー中に state を合わせる）
+  const [prevResetKey, setPrevResetKey] = useState<{
+    isOpen?: boolean;
+    profile?: ProfileTypes;
+    iconUrl: string;
+  } | null>(null);
+  if (
+    prevResetKey === null ||
+    prevResetKey.isOpen !== isOpen ||
+    prevResetKey.profile !== profile ||
+    prevResetKey.iconUrl !== iconUrl
+  ) {
+    setPrevResetKey({ isOpen, profile, iconUrl });
     if (isOpen) {
       setName(profile?.name ?? '');
       setBio(profile?.bio ?? '');
       setCurrentImageUrl(iconUrl ?? undefined);
+    }
+  }
+
+  // ファイル入力（DOM）のリセットは副作用なので effect に残す
+  useEffect(() => {
+    if (isOpen) {
       if (fileInputRef.current) {
         fileInputRef.current.value = '';
       }
